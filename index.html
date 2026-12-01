@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happiness Café — Home (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0a09;--ink2:#15110e;--cream:#efe6d8;--mut:#a39685;--gold:#c9a66b;--ember:#b4472b;--line:rgba(201,166,107,.22)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font:300 16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+.d{font-family:"Cormorant Garamond",Georgia,serif}
+.s{font-family:"Pinyon Script",cursive;color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.tag{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+h2.d{font-weight:400;font-size:clamp(38px,7vw,72px);line-height:1;margin:14px 0 0}
+h2.d em{font-style:italic;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border:1px solid var(--gold);color:var(--cream);text-decoration:none;font-size:11px;letter-spacing:.22em;text-transform:uppercase;transition:.3s;background:transparent;cursor:pointer;font-family:inherit}
+.btn.fill{background:var(--gold);color:#16100a;font-weight:500}
+.btn:hover{background:var(--cream);border-color:var(--cream);color:#16100a}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+/* demo bar + nav */
+.demo{position:fixed;z-index:60;left:50%;bottom:14px;transform:translateX(-50%);background:var(--gold);color:#16100a;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:7px 14px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+header.nav{position:fixed;z-index:50;top:0;left:0;right:0;padding:calc(16px + env(safe-area-inset-top)) 22px 16px;display:flex;align-items:center;justify-content:space-between;transition:.35s}
+header.nav.solid{background:rgba(12,10,9,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font:400 34px "Pinyon Script",cursive;color:var(--cream);text-decoration:none;line-height:1}
+.links{display:none;gap:30px}
+.links a{color:var(--cream);text-decoration:none;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.links a:hover{color:var(--gold)}
+.nav .btn{padding:11px 20px}
+@media(min-width:900px){.links{display:flex}}
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero video,.hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,9,.55),rgba(12,10,9,.25) 40%,rgba(12,10,9,.92))}
+.hero-c{position:relative;z-index:2;padding:0 22px}
+.hero h1{font:400 clamp(54px,13vw,150px)/.92 "Cormorant Garamond",serif;margin:18px 0 22px;letter-spacing:-.01em}
+.hero h1 i{color:var(--gold)}
+.hero p{max-width:520px;margin:0 auto 34px;color:#d9cdbb;font-size:17px}
+.scroll{position:absolute;z-index:2;bottom:28px;left:50%;transform:translateX(-50%);width:1px;height:54px;background:linear-gradient(var(--gold),transparent);animation:dr 2s infinite}
+@keyframes dr{0%{transform:translateX(-50%) scaleY(0);transform-origin:top}50%{transform:translateX(-50%) scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:translateX(-50%) scaleY(0);transform-origin:bottom}}
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--ink2)}
+.mq div{display:inline-block;animation:mq 38s linear infinite}
+.mq span{font:italic 400 clamp(22px,4vw,34px) "Cormorant Garamond",serif;color:var(--cream);margin:0 26px}
+.mq b{color:var(--gold);font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* story */
+.stg .bgv{filter:blur(26px) brightness(.55);transform:scale(1.25)}
+@media(min-width:900px){.stg img.pic[alt]:not([alt=""]){width:560px;left:50%;margin-left:-280px;top:6%;height:60%}}
+@media(orientation:portrait){.stg .fgv{height:auto;top:17%;bottom:auto;aspect-ratio:16/9;object-fit:cover;box-shadow:0 20px 60px rgba(0,0,0,.6)}}
+.story{padding:110px 0 90px}
+.sgrid{display:grid;gap:50px;align-items:center}
+.collage{position:relative;height:460px}
+.collage img{position:absolute;object-fit:cover;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.collage .a{left:0;top:0;width:62%;height:78%}
+.collage .b{right:0;bottom:0;width:52%;height:62%;border:8px solid var(--ink)}
+.story p{color:#cbbfae;max-width:470px;margin-top:22px}
+.story .sig{font:400 40px "Pinyon Script",cursive;color:var(--gold);margin-top:22px}
+.stats{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap}
+.stats div b{display:block;font:400 44px "Cormorant Garamond",serif;color:var(--gold);line-height:1}
+.stats div span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+@media(min-width:900px){.sgrid{grid-template-columns:1.05fr 1fr;gap:90px}.collage{height:620px}}
+/* signature dishes */
+.sigs{padding:60px 0 100px;background:var(--ink2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:38px}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.dish{flex:none;width:min(300px,76vw);scroll-snap-align:start;position:relative}
+.dish .im{aspect-ratio:4/5;overflow:hidden;background:#efe6da}
+.dish img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.dish:hover img{transform:scale(1.07)}
+.dish .n{font:500 25px/1.1 "Cormorant Garamond",serif;margin-top:16px}
+.dish .p{color:var(--gold);font-weight:500;margin-top:4px;letter-spacing:.05em}
+.dish .k{position:absolute;top:12px;left:12px;background:rgba(12,10,9,.75);backdrop-filter:blur(6px);font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;color:var(--gold)}
+.rail-btns{display:flex;gap:10px}
+.rail-btns button{width:46px;height:46px;border:1px solid var(--line);background:transparent;color:var(--cream);font-size:18px;cursor:pointer}
+.rail-btns button:hover{border-color:var(--gold);color:var(--gold)}
+/* chefs */
+.chefs{padding:110px 0}
+.chefs .top{max-width:640px;margin-bottom:50px}
+.chefs .top p{color:#cbbfae;margin-top:20px}
+.cgrid{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.cgrid::-webkit-scrollbar{display:none}
+.chef{flex:none;width:min(78vw,340px);scroll-snap-align:start;position:relative;overflow:hidden;aspect-ratio:3/4.4;background:#000}
+.chef img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05);transition:.9s}
+.chef:hover img{filter:none;transform:scale(1.05)}
+.chef::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.88))}
+.chef div{position:absolute;z-index:2;left:20px;right:20px;bottom:20px}
+.chef b{display:block;font:500 28px/1.1 "Cormorant Garamond",serif}
+.chef span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+@media(min-width:900px){.cgrid{overflow:visible}.chef{flex:1;width:auto}.chef:nth-child(2){margin-top:46px}.chef:nth-child(3){margin-top:92px}.cgrid{padding-bottom:92px}}
+/* pass strip */
+.pass{position:relative;display:grid;min-height:70vh}
+.pass .l,.pass .r{position:relative;overflow:hidden;min-height:380px}
+.pass img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pass .txt{position:absolute;z-index:2;inset:auto 0 0 0;padding:30px 22px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.pass .txt h3{font:italic 400 clamp(30px,5vw,48px)/1.05 "Cormorant Garamond",serif}
+@media(min-width:800px){.pass{grid-template-columns:1fr 1fr}}
+/* menu */
+.menu{padding:110px 0 80px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:34px 0 28px;padding-bottom:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);background:transparent;border:1px solid var(--line);padding:11px 18px;cursor:pointer;transition:.25s}
+.tabs button.on,.tabs button:hover{color:#16100a;background:var(--gold);border-color:var(--gold)}
+.list{display:grid;gap:22px 60px}
+@media(min-width:860px){.list{grid-template-columns:1fr 1fr}}
+.it{display:flex;gap:16px;align-items:center}
+.it .ph{flex:none;width:84px;height:84px;border-radius:50%;overflow:hidden;border:1px solid var(--line);background:#1d1611;display:grid;place-items:center;font:500 26px "Cormorant Garamond",serif;color:#5a4a3a}
+.it .ph img{width:100%;height:100%;object-fit:cover}
+.it .tx{flex:1;min-width:0}
+.row{display:flex;align-items:baseline;gap:10px}
+.row b{font:500 21px/1.2 "Cormorant Garamond",serif}
+.row .dots{flex:1;border-bottom:1px dotted rgba(201,166,107,.45);transform:translateY(-4px);min-width:12px}
+.row .pr{color:var(--gold);font-weight:500;white-space:nowrap}
+.tx small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+/* reserve */
+.res{position:relative;padding:150px 22px;text-align:center;overflow:hidden}
+.res>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.res::before{content:"";position:absolute;inset:0;background:rgba(12,10,9,.72);z-index:1}
+.res>div{position:relative;z-index:2}
+.res h2{font:400 clamp(44px,9vw,100px)/.95 "Cormorant Garamond",serif;margin:14px 0 30px}
+.res h2 em{color:var(--gold)}
+footer{padding:60px 22px 90px;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer .logo{display:block;font-size:46px;margin-bottom:10px}
+
+.srch{width:100%;margin:30px 0 8px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--cream);padding:12px 2px;font:inherit;font-size:16px;outline:none}.srch:focus{border-color:var(--gold)}
+.hint{color:var(--gold);font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 28px}.none{display:none;color:var(--mut);text-align:center;padding:40px 0}
+button.it{background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:6px;margin:-6px;border-radius:6px;transition:background .3s}
+button.it.hv{background:rgba(201,166,107,.07)}
+.it .ph{position:relative}
+.it .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(12,10,9,.45);color:var(--cream);font-size:15px;opacity:0;transition:.3s}
+button.it.hv .play,button.it:focus-visible .play{opacity:1}
+@media(hover:none){.it .play{opacity:1;background:transparent;align-items:end;justify-content:end;padding:0 6px 4px;font-size:11px;color:var(--gold);text-shadow:0 1px 4px #000}}
+.dish{cursor:pointer}
+/* story */
+.stg .bgv{filter:blur(26px) brightness(.55);transform:scale(1.25)}
+@media(orientation:portrait){.stg .fgv{height:auto;top:17%;bottom:auto;aspect-ratio:16/9;object-fit:cover;box-shadow:0 20px 60px rgba(0,0,0,.6)}}
+#st{position:fixed;inset:0;z-index:100;background:#000;display:none;touch-action:pan-y}
+#st.on{display:block;animation:sti .45s ease both}
+@keyframes sti{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.stg{position:absolute;inset:0;overflow:hidden;background:#000}
+.stg video,.stg .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stg .pic{animation:kb 9s ease-out both}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.2)}}
+.stg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),transparent 28%,transparent 45%,rgba(0,0,0,.92))}
+.bars{position:absolute;z-index:5;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;display:flex;gap:5px}
+.bars i{flex:1;height:3px;background:rgba(255,255,255,.28);border-radius:2px;overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:var(--gold)}
+.bars i.done b{width:100%}
+.stx{position:absolute;z-index:5;top:calc(26px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:20px;cursor:pointer}
+.stl{position:absolute;z-index:5;top:calc(30px + env(safe-area-inset-top));left:16px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.stz{position:absolute;z-index:4;top:0;bottom:0;width:34%;cursor:pointer}
+.stz.l{left:0}.stz.r{right:0;width:66%}
+.sti{position:absolute;z-index:5;left:0;right:0;bottom:0;padding:0 22px calc(28px + env(safe-area-inset-bottom));max-width:760px;pointer-events:none}
+.sti .stp{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;opacity:0;animation:up .7s .15s both}
+.sti h3{font:italic 500 clamp(36px,8vw,68px)/1 "Cormorant Garamond",serif;animation:up .8s .25s both}
+.sti .stc{display:flex;gap:14px;align-items:center;margin-top:12px;animation:up .8s .35s both}
+.sti .stc .pr{font:500 26px "Cormorant Garamond",serif;color:var(--gold)}
+.sti .stc .ds{color:#cfc3b2;font-size:14px;flex:1}
+.sti .go{pointer-events:auto;margin-top:18px;animation:up .8s .45s both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.steam{position:absolute;z-index:3;left:50%;bottom:30%;width:2px;height:2px;pointer-events:none}
+.steam span{position:absolute;bottom:0;width:90px;height:90px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.28),transparent 65%);filter:blur(10px);opacity:0;animation:sm 4.5s linear infinite}
+.steam span:nth-child(1){left:-70px}.steam span:nth-child(2){left:-10px;animation-delay:1.5s}.steam span:nth-child(3){left:50px;animation-delay:3s}
+@keyframes sm{0%{opacity:0;transform:translateY(0) scale(.6)}25%{opacity:.8}100%{opacity:0;transform:translateY(-190px) scale(1.7)}}
+.nvb{position:absolute;z-index:5;top:50%;width:48px;height:48px;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:18px;cursor:pointer;display:none}
+@media(min-width:900px){.nvb{display:block}#nvp{left:20px}#nvn{right:20px}}
+
+/* reel v2 */
+#st{--ac:#c9a66b;--b1:#0c0a09;--b2:#1a1410}
+.stg .bgl{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 30%,var(--b2),var(--b1) 70%)}
+.stg .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(36px) saturate(1.3) brightness(.45);transform:scale(1.4)}
+.stg::after{display:none}
+.vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.55),transparent 22%,transparent 50%,rgba(0,0,0,.9));z-index:3}
+.fxc{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;mix-blend-mode:screen}
+.lay{position:absolute;inset:0;z-index:4}
+.ring{position:absolute;left:50%;top:21%;width:min(78vw,430px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.ring .win{position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#1a1410;display:grid;place-items:center;font:500 90px "Cormorant Garamond",serif;color:var(--ac)}.ring .win img{width:100%;height:100%;object-fit:cover}
+.ring i{position:absolute;inset:-10px;border-radius:50%;border:1px solid var(--ac);opacity:.7;animation:rot 12s linear infinite;border-top-color:transparent;border-left-color:transparent}
+.ring::before{content:"";position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(var(--ac),transparent 66%);opacity:.28;filter:blur(18px)}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ring{animation:pop .9s cubic-bezier(.2,.8,.2,1) both}@keyframes pop{from{opacity:0;transform:translateX(-50%) scale(.82)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+.ring.mini{top:calc(66px + env(safe-area-inset-top));width:92px}
+.ring.mini i{display:none}
+.ring.big.served{top:19%}
+
+.cam-push{animation:cpush 9s ease-out both}.cam-pull{animation:cpull 9s ease-out both}.cam-panl{animation:cpl 9s ease-in-out both}.cam-panr{animation:cpr 9s ease-in-out both}.cam-tilt{animation:ctl 9s ease-in-out both}.cam-orbit{animation:cor 9s ease-in-out both}
+@keyframes cpush{from{transform:scale(1)}to{transform:scale(1.28)}}@keyframes cpull{from{transform:scale(1.35)}to{transform:scale(1.02)}}@keyframes cpl{from{transform:scale(1.25) translateX(7%)}to{transform:scale(1.25) translateX(-7%)}}@keyframes cpr{from{transform:scale(1.25) translateX(-7%)}to{transform:scale(1.25) translateX(7%)}}@keyframes ctl{from{transform:scale(1.25) translateY(7%)}to{transform:scale(1.25) translateY(-7%)}}@keyframes cor{from{transform:scale(1.1) rotate(-6deg)}to{transform:scale(1.25) rotate(6deg)}}
+.icard{position:absolute;left:0;right:0;top:34%;text-align:center;padding:0 24px}
+.icard .gl{width:92px;height:92px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:44px;background:rgba(255,255,255,.07);border:1px solid var(--ac);backdrop-filter:blur(8px);box-shadow:0 0 50px color-mix(in srgb,var(--ac) 45%,transparent)}
+.icard b{display:block;font:italic 500 clamp(40px,10vw,76px)/1 "Cormorant Garamond",serif}
+.icard.pop .gl{animation:gl .7s cubic-bezier(.2,.9,.2,1) both}.icard.pop b{animation:wd .7s .05s cubic-bezier(.2,.9,.2,1) both}
+@keyframes gl{from{opacity:0;transform:scale(.4) rotate(-25deg)}to{opacity:1;transform:none}}@keyframes wd{from{opacity:0;transform:translateY(24px);letter-spacing:.2em}to{opacity:1;transform:none;letter-spacing:0}}
+.coll{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 20px}
+.coll span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);font-size:19px;animation:gl .5s both}
+.cnt{position:absolute;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom));text-align:center;font-size:11px;letter-spacing:.32em;color:var(--ac)}
+.cap{position:absolute;z-index:4;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));text-align:center;font:italic 500 clamp(30px,7vw,52px)/1.05 "Cormorant Garamond",serif;padding:0 22px;animation:up .8s .2s both}
+.macro{position:absolute;inset:0;overflow:hidden}.macro img{width:100%;height:100%;object-fit:cover;animation:mz 4.8s ease-out both}@keyframes mz{from{transform:scale(1.25)}to{transform:scale(1.7)}}
+.sti.hide{opacity:0;pointer-events:none}.sti{transition:opacity .4s}
+.stg .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(26px) brightness(.5) saturate(1.2);transform:scale(1.25)}
+@media(orientation:portrait){.stg .fgv{position:absolute;left:0;width:100%;height:auto;top:17%;aspect-ratio:16/9;object-fit:cover;box-shadow:0 20px 60px rgba(0,0,0,.6)}}
+@media(orientation:landscape){.stg .fgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ring{top:8%;width:min(60vh,430px)}.ring.mini{top:70px;width:92px}.icard{top:30%}}
+
+.vwrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:70px 18px 24px;gap:16px}
+.vhead{display:flex;align-items:baseline;gap:12px;width:100%;max-width:880px}
+.vlogo{font:400 40px "Pinyon Script",cursive;color:var(--cream)}
+.vtag{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--ac)}
+.vframe{width:100%;max-width:880px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;border:1px solid var(--ac);box-shadow:0 0 70px color-mix(in srgb,var(--ac) 35%,transparent),0 30px 80px rgba(0,0,0,.6);background:#000}
+.vframe iframe{width:100%;height:100%;border:0;display:block}
+.vby{font-size:13px;color:#cfc3b2;text-align:center;max-width:880px}.vby b{color:var(--cream);font-weight:500}
+.vbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#st.vid .stz{pointer-events:none}#st.vid .vig{opacity:.6}
+
+/* hover visuals */
+button.it{position:relative;overflow:hidden;isolation:isolate;transition:background .4s,transform .4s}
+button.it .bgp{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;opacity:0;filter:blur(18px) brightness(.35) saturate(1.2);transform:scale(1.15);transition:opacity .5s,transform .8s}
+button.it.hv .bgp,button.it:focus-visible .bgp{opacity:.9;transform:scale(1.05)}
+button.it .ph{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .4s}
+button.it.hv .ph,button.it:focus-visible .ph{transform:scale(1.18) rotate(-4deg);border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,166,107,.25),0 14px 34px rgba(0,0,0,.55)}
+button.it.hv .row b{color:var(--gold)}
+button.it .tx{transition:transform .4s}button.it.hv .tx{transform:translateX(8px)}
+.tx small{font-size:11.5px;line-height:1.45;letter-spacing:.01em;opacity:.85}
+#pv2{position:fixed;z-index:60;width:250px;height:310px;pointer-events:none;border:1px solid var(--gold);border-radius:4px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 50px rgba(201,166,107,.25);opacity:0;transform:translate(-50%,-50%) scale(.92) rotate(-2deg);transition:opacity .25s,transform .35s;background:#120d09}
+#pv2.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
+#pv2 img{width:100%;height:100%;object-fit:cover;display:block}
+#pv2 span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(8,6,4,.92));font:500 20px/1.1 "Cormorant Garamond",serif;color:var(--cream)}
+@media(hover:none){#pv2{display:none}}
+
+.embed .demo,.embed header.nav,.embed .hero,.embed .mq,.embed .story,.embed .sigs,.embed .chefs,.embed .pass,.embed .res,.embed footer,.embed #top{display:none!important}
+.embed .menu{padding:40px 0 60px}
+.embed body,body.embed{padding-top:0}
+
+.embed.homev .srch,.embed.homev .hint{display:none}
+.embed.homev .menu{padding:20px 0 30px}
+.embed.homev .menu .reveal{display:none}
+.vall{display:none;text-align:center;margin-top:34px}.homev .vall{display:block}
+
+.storyonly body>*:not(#st):not(script){display:none!important}
+.storyonly,.storyonly body{background:#000}
+.embed .menu .reveal{display:none}
+.embed .menu{padding:28px 0 40px}
+.embed .menu .wrap{padding-left:18px;padding-right:18px}
+@media(min-width:700px){.embed .list{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.it .ph{width:76px;height:76px}.row b{font-size:19px}}
+.ct{display:block;font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold,#c9a46a);opacity:.8;margin-bottom:3px}
+.cat{grid-column:1/-1;font:italic 400 clamp(26px,4vw,38px)/1.1 "Cormorant Garamond",serif;color:#f3e9d8;margin:34px 0 6px;padding-bottom:10px;border-bottom:1px solid rgba(201,164,106,.28)}
+.cat:first-child{margin-top:4px}
+button.it{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button.it:active .ph{transform:scale(1.1)}
+@media(hover:none){button.it{padding:8px 10px;margin:-8px -10px}button.it.hv .ph{transform:scale(1.07)}button.it.hv .tx{transform:none}button.it.hv{background:rgba(201,166,107,.09)}}
+.row b{min-width:0;overflow-wrap:anywhere}
+.embed .menu .wrap{max-width:1500px;padding-left:14px;padding-right:14px}
+@media(min-width:900px){.embed .menu .wrap{padding-left:28px;padding-right:28px}}
+@media(max-width:420px){.row{gap:8px}.row b{font-size:18px}.it{gap:12px}.it .ph{width:68px;height:68px}}
+</style><script>try{if(location.hash==='#home')document.documentElement.classList.add('homev')}catch(e){}</script><script>try{var h=location.hash;if(h==='#embed'||h==='#home'||h.indexOf('#story=')===0)document.documentElement.classList.add('embed');if(h.indexOf('#story=')===0)document.documentElement.classList.add('storyonly')}catch(e){}</script></head><body>
+<div class="demo">Design demo · not live</div>
+<header class="nav" id="nav"><a class="logo" href="#top">Happiness</a><nav class="links"><a href="#story">Story</a><a href="#dishes">Signatures</a><a href="#chefs">Chefs</a><a href="#menu">Menu</a></nav><a class="btn" href="#reserve">Reserve</a></header>
+
+<section class="hero" id="top">
+ <img class="ph" src="a/poster.jpg" alt="">
+ <video autoplay muted loop playsinline preload="auto" poster="a/poster.jpg"><source src="a/hero.mp4" type="video/mp4"></video>
+ <div class="hero-c">
+  <div class="tag">Café &amp; Kitchen · Dhaka</div>
+  <h1>Where <i>happiness</i><br>is served</h1>
+  <p>A cozy, vintage-inspired café where a simple cup of coffee and a delicious meal can bring you happiness.</p>
+  <a class="btn fill" href="#menu">Explore the menu</a>
+ </div>
+ <span class="scroll"></span>
+</section>
+
+<div class="mq"><div id="mq"></div></div>
+
+<section class="story" id="story"><div class="wrap sgrid">
+ <div class="collage reveal"><img class="a" src="a/breakfast.jpg" alt="Breakfast platter" loading="lazy"><img class="b" src="a/latte.jpg" alt="Latte" loading="lazy"></div>
+ <div class="reveal"><div class="tag">Our story</div><h2 class="d">Simple things,<br><em>done with care</em></h2>
+  <p>Welcome to Happiness, a cozy, vintage-inspired café where we believe that a simple cup of coffee and a delicious meal can bring you happiness. Indulge in flavorful creations made with care and attention to detail, where simple ingredients become memorable meals.</p>
+  <div class="sig">Happiness is not something ready made.</div>
+  <div class="stats"><div><b id="cnt1">0</b><span>Dishes on the menu</span></div><div><b>23</b><span>Categories</span></div><div><b>1</b><span>Roof for everyone</span></div></div>
+ </div>
+</div></section>
+
+<section class="sigs" id="dishes"><div class="wrap head reveal"><div><div class="tag">Chef's selection</div><h2 class="d">Signature <em>dishes</em></h2></div><div class="rail-btns"><button id="pv" aria-label="Previous">←</button><button id="nx" aria-label="Next">→</button></div></div><div class="rail" id="rail"></div></section>
+
+<section class="chefs" id="chefs"><div class="wrap">
+ <div class="top reveal"><div class="tag">The people behind the pass</div><h2 class="d">Meet our <em>chefs</em></h2><p>Every plate that leaves our kitchen carries the care of the team who made it.</p></div>
+ <div class="cgrid reveal">
+  <div class="chef"><img src="a/chef1.jpg" alt="Chef Andrew Ashim Gomes" loading="lazy"><div><b>Andrew Ashim Gomes</b><span>Main Chef</span></div></div>
+  <div class="chef"><img src="a/chef2.jpg" alt="Chef Kishor Gomes" loading="lazy"><div><b>Kishor Gomes</b><span>Assistant Chef</span></div></div>
+  <div class="chef"><img src="a/chef3.jpg" alt="Mohammad Jilani" loading="lazy"><div><b>Mohammad Jilani</b><span>Assistant Cook</span></div></div>
+ </div>
+</div></section>
+
+<section class="pass">
+ <div class="l"><img src="a/chefcut.jpg" alt="Chef preparing ingredients" loading="lazy"><div class="txt"><div class="tag">Behind the scenes</div><h3>Fresh, prepared by hand</h3></div></div>
+ <div class="r"><img src="a/shrimp.jpg" alt="Tossing shrimp in the pan" loading="lazy"><div class="txt"><div class="tag">From the kitchen</div><h3>Fire, timing, flavor</h3></div></div>
+</section>
+
+<section class="menu" id="menu"><div class="wrap">
+ <div class="reveal"><div class="tag">Special selection</div><h2 class="d">From our <em>menu</em></h2></div>
+ <input class="srch" id="q" type="search" placeholder="Search the menu…" aria-label="Search the menu"><div class="hint">Tap any dish to watch it come to life</div><div class="list" id="list"></div><p class="none" id="none">No dishes found.</p><div class="vall"><a class="btn fill" href="https://happiness.cafe/our-menu/" target="_top">View full menu</a></div>
+</div></section>
+
+<section class="res" id="reserve"><img src="a/dining.jpg" alt="" loading="lazy"><div class="reveal"><div class="tag">Join us</div><h2>Your table is<br><em>waiting</em></h2><a class="btn fill" href="https://happiness.cafe/contact-us/">Reserve a table</a></div></section>
+<footer><span class="logo">Happiness</span>Café &amp; Kitchen · Dhaka<br>Prices in BDT (৳). Menu synced from our POS.</footer>
+
+<div id="st" role="dialog" aria-modal="true" aria-label="Dish story"><div class="stg" id="stg"></div><div class="bars" id="bars"></div><span class="stl" id="stl"></span><button class="stx" id="stx" aria-label="Close">✕</button><div class="stz l" id="zl"></div><div class="stz r" id="zr"></div><button class="nvb" id="nvp" aria-label="Previous dish">←</button><button class="nvb" id="nvn" aria-label="Next dish">→</button><div class="sti" id="sti"></div></div>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>'৳ '+n.toLocaleString('en-US');
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const words=['Fresh breakfast','Charcoal kebabs','Hand-crafted coffee','Slow brunch','Smoky BBQ','Sweet endings'];
+document.getElementById('mq').innerHTML=(words.map(w=>`<span>${w}</span><b>✦</b>`).join('')).repeat(4);
+fetch('menu.json').then(r=>r.json()).then(D=>{
+ const all=D.flatMap(g=>g.items.map(i=>({...i,c:g.c}))).map((i,k)=>({...i,id:k,t:i.i?i.i.replace('img/','t/'):null}));
+ document.getElementById('cnt1').textContent=all.length;
+ const pick=['BBQ Snapper (700 GM)','BBQ Ribs','Beef Fajitas','Garlic Butter Baked Cheese Lobster','Filet Mignon','Charcoal Bhut Jolakia BBQ Chicken','Breakfast Grilled Platter','Chargrilled Beef Tikka','Brownie with Ice Cream'];
+ let sig=pick.map(n=>all.find(i=>i.n===n)).filter(i=>i&&i.i);
+ document.getElementById('rail').innerHTML=sig.map(i=>`<div class="dish" data-id="${i.id}"><div class="im"><img loading="lazy" src="${i.i}" alt="${esc(i.n)}"></div><span class="k">${esc(i.c)}</span><div class="n">${esc(i.n)}</div><div class="p">${fmt(i.p)}</div></div>`).join('');
+ const rail=document.getElementById('rail');rail.addEventListener('click',e=>{const d=e.target.closest('.dish');if(d)openStory(+d.dataset.id)});document.getElementById('nx').onclick=()=>rail.scrollBy({left:320,behavior:'smooth'});document.getElementById('pv').onclick=()=>rail.scrollBy({left:-320,behavior:'smooth'});
+ const list=document.getElementById('list'),none=document.getElementById('none');
+ window.__ALL=all;
+ const HOMEV=location.hash==='#home';const draw=q=>{q=q.trim().toLowerCase();let its=all.filter(i=>!q||i.n.toLowerCase().includes(q));if(HOMEV)its=[...all].filter(i=>i.i).sort((a,b)=>b.p-a.p).slice(0,10);
+  let lc='';list.innerHTML=its.map(i=>(!q&&!HOMEV&&i.c!==lc?(lc=i.c,`<h3 class="cat">${esc(i.c)}</h3>`):'')+`<button class="it" data-id="${i.id}">${i.t?`<span class="bgp" style="background-image:url(${i.t})"></span>`:''}<div class="ph">${i.t?`<img loading="lazy" src="${i.t}" alt="${esc(i.n)}">`:esc(i.n[0])}<span class="play">▶</span></div><div class="tx"><em class="ct">${esc(i.c)}</em><div class="row"><b>${esc(i.n)}</b><span class="dots"></span><span class="pr">${fmt(i.p)}</span></div>${i.d?`<small>${esc(i.d)}</small>`:''}</div></button>`).join('');none.style.display=its.length?'none':'block'};
+ draw('');document.getElementById('q').addEventListener('input',e=>draw(e.target.value));
+ const EMB=document.documentElement.classList.contains('embed')&&!document.documentElement.classList.contains('storyonly')&&window.parent!==window;
+ list.addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;if(EMB)parent.postMessage({hv:'story',id:+b.dataset.id},'*');else openStory(+b.dataset.id)});
+ let lh=0;const rep=()=>{if(!EMB)return;const h=Math.ceil(document.body.getBoundingClientRect().height+2);if(Math.abs(h-lh)>1){lh=h;parent.postMessage({hv:'h',h:h},'*')}};
+ if(EMB){new ResizeObserver(rep).observe(document.body);addEventListener('resize',rep);addEventListener('load',rep);setInterval(rep,3000);rep()}
+ if(location.hash.indexOf('#story=')===0)openStory(+location.hash.slice(7));
+
+ const TOUCH=matchMedia('(hover:none)').matches;let vp=null,rq=0;
+ const mark=()=>{rq=0;if(!TOUCH)return;const cy=EMB?(vp?vp.vh/2-vp.top:-1):innerHeight/2;if(cy<0&&EMB&&!vp)return;list.querySelectorAll('.it').forEach(b=>{const r=b.getBoundingClientRect();b.classList.toggle('hv',cy>=r.top-4&&cy<=r.bottom+4)})};
+ const sch=()=>{if(!rq)rq=requestAnimationFrame(mark)};
+ if(TOUCH){addEventListener('scroll',sch,{passive:true});addEventListener('resize',sch);addEventListener('message',e=>{const d=e.data||{};if(d.hv==='vp'){vp=d;sch()}});setInterval(sch,800);sch();if(EMB)parent.postMessage({hv:'ready'},'*')}
+ else{list.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.it');list.querySelectorAll('.it.hv').forEach(x=>{if(x!==b)x.classList.remove('hv')});if(b)b.classList.add('hv')});list.addEventListener('pointerleave',()=>list.querySelectorAll('.it.hv').forEach(x=>x.classList.remove('hv')))}
+ const pv=document.createElement('div');pv.id='pv2';document.body.appendChild(pv);
+ list.addEventListener('mousemove',e=>{const b=e.target.closest('.it');const d=b&&all[+b.dataset.id];if(!d||!d.i){pv.classList.remove('on');return}
+  if(pv.dataset.id!=d.id){pv.dataset.id=d.id;pv.innerHTML=`<img src="${d.i}" alt=""><span>${esc(d.n)}</span>`}
+  const x=Math.min(innerWidth-150,e.clientX+170),y=Math.max(180,Math.min(innerHeight-180,e.clientY));pv.style.left=(e.clientX>innerWidth-420?e.clientX-170:x)+'px';pv.style.top=y+'px';pv.classList.add('on')});
+ list.addEventListener('mouseleave',()=>pv.classList.remove('on'));
+});
+
+
+/* ===== per-dish reels ===== */
+let VID={};fetch('videos.json').then(r=>r.json()).then(j=>VID=j).catch(()=>{});
+const $=id=>document.getElementById(id);
+const rng=seed=>{let a=seed*2654435761>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const GLYPH=[[/papaya|mango/i,'🥭'],[/pineapple/i,'🍍'],[/baked beans|besan|dal\b/i,'🫘'],[/salt/i,'🧂'],[/vanilla/i,'🍦'],[/wonton|fuchka/i,'🥟'],[/masala|ajwain|achari|spice|chaat|tikka|cardamom/i,'🌶️'],[/pickle|gherkin|caper/i,'🫙'],[/beans|coffee|espresso|brew/i,'☕'],[/tea/i,'🍵'],[/chocolate|nutella|cocoa|brownie/i,'🍫'],[/ice cream|frozen/i,'🍦'],[/milk|cream|malai|foam/i,'🥛'],[/butter/i,'🧈'],[/cheese|paneer|mozzarella|feta|parmesan/i,'🧀'],[/egg/i,'🥚'],[/prawn|shrimp|lobster|crab/i,'🦐'],[/fish|snapper|dory|salmon|tuna|anchovy/i,'🐟'],[/beef|steak|tenderloin|lamb|mutton|ribs|kima|bacon|sausage/i,'🥩'],[/chicken|wings|thigh|leg/i,'🍗'],[/potato|fries|wedge/i,'🥔'],[/tomato/i,'🍅'],[/onion|spring onion/i,'🧅'],[/garlic/i,'🧄'],[/chili|chilli|naga|kashmiri|capsicum/i,'🌶️'],[/mushroom/i,'🍄'],[/lemon|lime|citrus/i,'🍋'],[/orange/i,'🍊'],[/strawberry|berry|compote/i,'🍓'],[/apple/i,'🍏'],[/coconut/i,'🥥'],[/mint|basil|parsley|coriander|thyme|rosemary|oregano|herb|leaf|lemongrass/i,'🌿'],[/lettuce|cabbage|spinach|cucumber/i,'🥬'],[/carrot/i,'🥕'],[/broccoli|cauliflower|beans$/i,'🥦'],[/corn/i,'🌽'],[/avocado/i,'🥑'],[/rice/i,'🍚'],[/pasta|penne|fettuccine|noodle/i,'🍝'],[/bread|bun|toast|baguette|croissant|naan|loaf|wrapper|shell/i,'🍞'],[/honey|jam|syrup|caramel|maple|sugar|jaggery/i,'🍯'],[/almond|nut|cashew|sesame/i,'🥜'],[/ginger/i,'🫚'],[/yogurt|doi/i,'🥣'],[/water|soda|cola/i,'💧'],[/flour|batter|pancake|waffle/i,'🌾'],[/cake|cookie|biscoff/i,'🍰']];
+const glyph=n=>{for(const [r,g] of GLYPH)if(r.test(n))return g;return '✦'};
+const VIBES={
+ fire:{label:'Charcoal & flame',ac:'#ff6a2b',fx:'embers',bg:['#1a0803','#3a1405']},
+ wok:{label:'Wok-fired heat',ac:'#ff9a2e',fx:'embers',bg:['#1c0e03','#3d2006']},
+ steam:{label:'Slow & comforting',ac:'#e8c58a',fx:'steam',bg:['#14100b','#2f2316']},
+ morning:{label:'Golden morning',ac:'#ffc94d',fx:'dust',bg:['#1b1406','#3a2c0c']},
+ fresh:{label:'Crisp & fresh',ac:'#7ed27a',fx:'drops',bg:['#06140a','#12301a']},
+ ocean:{label:'From the sea',ac:'#4fc3d9',fx:'bubbles',bg:['#041319','#0b3040']},
+ sweet:{label:'Sweet indulgence',ac:'#ff8fb1',fx:'sparkle',bg:['#1c0b13','#3a1627']},
+ coffee:{label:'Roasted & aromatic',ac:'#d29a63',fx:'aroma',bg:['#120a05','#2c1a0d']},
+ chill:{label:'Ice-cold & bright',ac:'#7fe0ff',fx:'frost',bg:['#041018','#0d2f40']},
+ chai:{label:'Warm & spiced',ac:'#e6a24b',fx:'aroma',bg:['#190e04','#38210a']},
+ stack:{label:'Stacked & satisfying',ac:'#ffb347',fx:'dust',bg:['#160d05','#33200c']}
+};
+function vibeOf(d){const n=d.n.toLowerCase(),c=d.c.toLowerCase();
+ if(/chai|tea|khejur/.test(n)&&!/ice/.test(n))return 'chai';
+ if(/iced|ice |frapp|shake|mojito|margarita|lemonade|juice|coconut water|chiller|soda|coke|cold brew|evian|schweppes|frozen/.test(n)||/frapeado|refresh|imported|iced/.test(c))return 'chill';
+ if(/coffee|latte|mocha|americano|macchiato|espresso|pour over|cappuccino|barista|chocolate/.test(n)||/coffee|non caff/.test(c))return 'coffee';
+ if(/prawn|lobster|fish|snapper|salmon|tuna|crab|dory/.test(n))return 'ocean';
+ if(/waffle|pancake|brownie|cake|donut|croissant|toast|dessert|jam|honey|whipped/.test(n)||/dessert/.test(c))return 'sweet';
+ if(/bbq|charcoal|tikka|kebab|tandoori|grill|chop|ribs|steak|t-bone|wings|shank|sausage|bacon/.test(n))return 'fire';
+ if(/fried rice|stir|fajita|munchur|cashew|mongolian|sauted|sauteed|wok|fuchka/.test(n))return 'wok';
+ if(/omelette|egg|scramble|breakfast|platter/.test(n)||/breakfast/.test(c))return 'morning';
+ if(/salad|coleslaw|tomato|vegetable/.test(n))return 'fresh';
+ if(/burger|sandwich|wrap|panini|club|fries|wedge|naan|bread|butter/.test(n))return 'stack';
+ return 'steam'}
+function methodOf(d,v){const n=d.n.toLowerCase();
+ if(v==='fire')return/tandoori|tikka|kebab/.test(n)?'Marinated, then chargrilled':'Over open flame';
+ if(v==='wok')return'Wok-fired, tossed to order';
+ if(v==='ocean')return/fried/.test(n)?'Crisp-fried to order':'Cooked fresh to order';
+ if(v==='coffee')return/pour over/.test(n)?'Hand-poured, drop by drop':'Pulled to order';
+ if(v==='chill')return'Shaken & served ice-cold';
+ if(v==='chai')return'Slow-brewed & spiced';
+ if(v==='sweet')return'Warm, golden & sweet';
+ if(v==='morning')return'Pan-fresh every morning';
+ if(v==='fresh')return'Tossed fresh to order';
+ if(v==='stack')return'Stacked & toasted to order';
+ return/soup/.test(n)?'Slowly simmered':'Made fresh to order'}
+const CAMS=['push','pull','panl','panr','tilt','orbit'];
+function clipOf(d,v){return null}
+const NS='<span class="stp" id="stp"></span>';
+let cur=null,seg=0,tmr=null,segs=[],t0=0,paused=false,D0=null,FX=null,lastIdx=-1;
+function openStory(id){const k=window.__ALL.findIndex(x=>x.id===id);if(k<0)return;cur=k;$('st').classList.add('on');document.body.style.overflow='hidden';build()}
+function closeStory(){clearInterval(tmr);if(FX)FX.stop();FX=null;$('st').classList.remove('on');$('stg').innerHTML='';document.body.style.overflow='';cur=null;if(document.documentElement.classList.contains('storyonly'))parent.postMessage({hv:'close'},'*')}
+function fx(canvas,type,ac,seed){const c=canvas.getContext('2d');const R=rng(seed);let W,H,run=true,P=[];const rs=()=>{W=canvas.width=canvas.clientWidth;H=canvas.height=canvas.clientHeight};rs();
+ const N={embers:55,steam:14,dust:60,drops:40,bubbles:34,sparkle:46,aroma:12,frost:70}[type]||30;
+ const mk=(i)=>({x:R()*W,y:R()*H,s:R(),v:.4+R()*1.2,p:R()*6.28,r:1+R()*3});for(let i=0;i<N;i++)P.push(mk(i));
+ const col=(a)=>{const h=ac.replace('#','');const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return`rgba(${r},${g},${b},${a})`};
+ let t=0;const f=()=>{if(!run)return;t+=.016;c.clearRect(0,0,W,H);
+  for(const p of P){
+   if(type==='embers'){p.y-=p.v*1.4;p.x+=Math.sin(t*2+p.p)*.6;if(p.y<-10){p.y=H+10;p.x=R()*W}const a=.35+.5*Math.abs(Math.sin(t*3+p.p));c.fillStyle=col(a);c.beginPath();c.arc(p.x,p.y,p.r*.7,0,6.28);c.fill();c.fillStyle='rgba(255,200,120,'+a*.5+')';c.beginPath();c.arc(p.x,p.y,p.r*.25,0,6.28);c.fill()}
+   else if(type==='steam'){p.y-=p.v*.5;p.x+=Math.sin(t+p.p)*.5;if(p.y<-120){p.y=H+120;p.x=R()*W}const g=c.createRadialGradient(p.x,p.y,0,p.x,p.y,70+p.r*14);g.addColorStop(0,'rgba(255,255,255,.16)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.beginPath();c.arc(p.x,p.y,90+p.r*14,0,6.28);c.fill()}
+   else if(type==='dust'){p.y-=p.v*.35;p.x+=Math.sin(t+p.p)*.3;if(p.y<-5){p.y=H+5;p.x=R()*W}c.fillStyle=col(.25+.45*Math.abs(Math.sin(t*1.5+p.p)));c.beginPath();c.arc(p.x,p.y,p.r*.6,0,6.28);c.fill()}
+   else if(type==='drops'){p.y+=p.v*1.8;if(p.y>H+10){p.y=-10;p.x=R()*W}c.strokeStyle=col(.45);c.lineWidth=1.2;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x,p.y+8+p.r*3);c.stroke()}
+   else if(type==='bubbles'){p.y-=p.v*.9;p.x+=Math.sin(t*1.4+p.p)*.5;if(p.y<-20){p.y=H+20;p.x=R()*W}c.strokeStyle=col(.5);c.lineWidth=1.2;c.beginPath();c.arc(p.x,p.y,p.r*3,0,6.28);c.stroke();c.fillStyle='rgba(255,255,255,.18)';c.beginPath();c.arc(p.x-p.r,p.y-p.r,p.r*.6,0,6.28);c.fill()}
+   else if(type==='sparkle'){const a=Math.abs(Math.sin(t*2+p.p));c.fillStyle=col(a*.9);const r=p.r*(.6+a);c.beginPath();c.moveTo(p.x,p.y-r*2);c.lineTo(p.x+r*.5,p.y);c.lineTo(p.x,p.y+r*2);c.lineTo(p.x-r*.5,p.y);c.fill();c.beginPath();c.moveTo(p.x-r*2,p.y);c.lineTo(p.x,p.y+r*.5);c.lineTo(p.x+r*2,p.y);c.lineTo(p.x,p.y-r*.5);c.fill()}
+   else if(type==='aroma'){p.y-=p.v*.7;if(p.y<-160){p.y=H+60;p.x=R()*W}c.strokeStyle=col(.22);c.lineWidth=2+p.r;c.beginPath();for(let k=0;k<60;k++){const yy=p.y+k*3,xx=p.x+Math.sin(k*.12+t*1.2+p.p)*(14+k*.35);k?c.lineTo(xx,yy):c.moveTo(xx,yy)}c.stroke()}
+   else if(type==='frost'){p.y+=p.v*.45;p.x+=Math.sin(t+p.p)*.3;if(p.y>H+5){p.y=-5;p.x=R()*W}c.fillStyle='rgba(255,255,255,'+(.25+.5*Math.abs(Math.sin(t*2+p.p)))+')';c.beginPath();c.arc(p.x,p.y,p.r*.7,0,6.28);c.fill()}
+  }
+  requestAnimationFrame(f)};requestAnimationFrame(f);return{stop(){run=false}}}
+function accentFrom(img,fallback,cb){const i=new Image();i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.drawImage(i,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let r=0,g=0,b=0,w=0;for(let k=0;k<d.length;k+=4){const R=d[k],G=d[k+1],B=d[k+2],mx=Math.max(R,G,B),mn=Math.min(R,G,B),sat=mx-mn,lum=(R+G+B)/3;if(lum>235||lum<30)continue;const ww=sat*sat+1;r+=R*ww;g+=G*ww;b+=B*ww;w+=ww}if(!w)return cb(fallback);r/=w;g/=w;b/=w;const m=Math.max(r,g,b);const k=Math.min(1.4,200/m);cb('#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v*k))).toString(16).padStart(2,'0')).join(''))}catch(e){cb(fallback)}};i.onerror=()=>cb(fallback);i.src=img}
+function build(){const d=window.__ALL[cur];const key=d.n.toLowerCase().replace(/\s+/g,' ');const v=vibeOf(d);const V=VIBES[v];const R=rng(d.id+7);const cam=CAMS[Math.floor(R()*6)];const clip=clipOf(d,v);const vid=VID[key]||null;
+ D0={d,v,V,cam,clip,vid,focus:[20+R()*60,20+R()*60],method:methodOf(d,v)};
+ segs=[{k:'intro',dur:3600},{k:'proc',dur:4400}].concat(vid?[{k:'video',dur:0}]:[]).concat([{k:'served',dur:5200}]);
+ $('bars').innerHTML=segs.map(()=>'<i><b></b></i>').join('');$('stl').textContent=V.label;
+ const st=$('st');st.style.setProperty('--ac',V.ac);st.style.setProperty('--b1',V.bg[0]);st.style.setProperty('--b2',V.bg[1]);
+ if(FX)FX.stop();
+ $('stg').innerHTML=`<div class="bgl"></div>${d.i?`<img class="bgi" src="${d.i}" alt="">`:''}<div class="lay" id="lay"></div><canvas class="fxc" id="fxc"></canvas><div class="vig"></div>`;
+ FX=fx($('fxc'),V.fx,V.ac,d.id+3);
+ $('sti').innerHTML=`<div class="stp" id="stp"></div><h3>${esc(d.n)}</h3><div class="stc"><span class="pr">${fmt(d.p)}</span><span class="ds">${esc(d.d||'')}</span></div><a class="btn fill go" href="https://happiness.cafe/contact-us/" target="_top" id="go">Reserve a table</a>`;
+ 
+ if(d.i)accentFrom(d.i,V.ac,c=>{if(cur!==null&&window.__ALL[cur]===d){st.style.setProperty('--ac',c)}});
+ play(0)}
+function play(i){if(i>=segs.length){nextDish();return}if(i<0)i=0;seg=i;const s=segs[i],{d,V,cam,clip,focus,method,vid}=D0,L=$('lay');
+ [...$('bars').children].forEach((b,j)=>{b.className=j<i?'done':'';b.firstChild.style.width=j<i?'100%':'0'});
+ $('st').classList.toggle('vid',s.k==='video');
+ const sti=$('sti');sti.classList.toggle('hide',s.k==='proc'||s.k==='video');sti.querySelector('.go').style.display=s.k==='served'?'':'none';
+ const lab={intro:`01 · ${V.label}`,proc:`02 · ${method}`,video:'03 · Recipe inspiration',served:`0${segs.length} · Served to you`}[s.k];$('stp').textContent=lab;$('stp').style.animation='none';void $('stp').offsetWidth;$('stp').style.animation='';
+ const photo=(cls)=>d.i?`<div class="ring ${cls||''}"><i></i><div class="win"><img class="cam-${cam}" src="${d.i}" alt="${esc(d.n)}"></div></div>`:`<div class="ring ${cls||''}"><i></i><div class="win noimg">${esc(d.n[0])}</div></div>`;
+ if(s.k==='intro')L.innerHTML=photo('big');
+ else if(s.k==='proc'){
+  if(clip)L.innerHTML=`<video class="bgv" src="v/${clip}.mp4" autoplay muted playsinline loop></video><video class="fgv" src="v/${clip}.mp4" autoplay muted playsinline loop></video><div class="cap">${esc(method)}</div>`;
+  else L.innerHTML=`<div class="macro"><img src="${d.i||''}" alt="" style="transform-origin:${focus[0]}% ${focus[1]}%"></div><div class="cap">${esc(method)}</div>`;
+  L.querySelectorAll('video').forEach(v=>v.play&&v.play().catch(()=>{}))}
+ else if(s.k==='video'){
+  L.innerHTML=`<div class="vwrap"><div class="vhead"><span class="vlogo">Happiness</span><span class="vtag">Recipe inspiration</span></div><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${vid.id}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1" title="Recipe video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="vby">Cooking video by <b>${esc(vid.by)}</b> on YouTube · a reference for the technique</div><div class="vbtns"><a class="btn" href="https://www.youtube.com/watch?v=${vid.id}" target="_blank" rel="noopener">Open on YouTube ↗</a><button class="btn fill" id="vnext">Continue →</button></div></div>`;
+  $('vnext').onclick=()=>play(seg+1)}
+ else L.innerHTML=photo('big served');
+ t0=performance.now();clearInterval(tmr);
+ if(s.k==='video'){$('bars').children[seg].firstChild.style.width='35%';return}
+ tmr=setInterval(()=>{if(paused){t0+=40;return}const el=performance.now()-t0,p=Math.min(1,el/s.dur);$('bars').children[seg].firstChild.style.width=p*100+'%';if(p>=1){clearInterval(tmr);play(seg+1)}},40)}
+function nextDish(){const n=window.__ALL.length;cur=(cur+1)%n;build()}
+function prevDish(){const n=window.__ALL.length;cur=(cur-1+n)%n;build()}
+$('stx').onclick=closeStory;$('zr').onclick=()=>play(seg+1);$('zl').onclick=()=>seg>0?play(seg-1):prevDish();$('nvn').onclick=nextDish;$('nvp').onclick=prevDish;
+addEventListener('keydown',e=>{if(cur===null)return;if(e.key==='Escape')closeStory();if(e.key==='ArrowRight')play(seg+1);if(e.key==='ArrowLeft')seg>0?play(seg-1):prevDish()});
+let sx=null;$('st').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;paused=true},{passive:true});$('st').addEventListener('touchend',e=>{paused=false;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>80){dx<0?nextDish():prevDish()}},{passive:true});
+</script></body></html>
